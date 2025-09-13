@@ -1,0 +1,38 @@
+spring:
+  profiles:
+    active: dev
+  redis:
+    host: redis-16104.c301.ap-south-1-1.ec2.redns.redis-cloud.com
+    port: 16104
+    password: buNVsiUjVwOypwCQfoe02GdX8w7sLr6k
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: rushabhshrishrimal23@gmail.com
+    password: dyne ufbv eeil eldo
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+logging:
+  level:
+    com: INFO
+    shrishrimalgroup: INFO
+    journalApp: DEBUG
+
+
+
+weather:
+  api:
+    key: 5712423b53d2a18aaf3a3f7e342d5da6
+
+sentiment:
+  api:
+    url: http://localhost:8000/analyze-sentiment/
+    token: meAndMyMiseries
+
+
+

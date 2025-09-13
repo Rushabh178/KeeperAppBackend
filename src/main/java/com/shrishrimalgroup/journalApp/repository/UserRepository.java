@@ -1,0 +1,11 @@
+package com.shrishrimalgroup.journalApp.repository;
+
+import com.shrishrimalgroup.journalApp.entity.User;
+import org.bson.types.ObjectId;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+public interface UserRepository extends MongoRepository<User, ObjectId>, UserRepositoryCustom {
+    User findByUserName(String username);
+    User findByEmail(String email);
+    void deleteByUserName(String username);
+}
