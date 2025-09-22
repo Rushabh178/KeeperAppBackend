@@ -16,6 +16,11 @@ spring:
           auth: true
           starttls:
             enable: true
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 5MB
 
 logging:
   level:
@@ -33,6 +38,11 @@ sentiment:
   api:
     url: http://localhost:8000/analyze-sentiment/
     token: meAndMyMiseries
+
+cloudinary:
+  cloud-name: drw2kva2u
+  api-key: 277164618643296
+  api-secret: YHw6WcQb0N2aGwSjksMgEx9yh0w
 
 
 

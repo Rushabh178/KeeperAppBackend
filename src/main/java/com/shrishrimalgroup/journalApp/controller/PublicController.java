@@ -1,7 +1,10 @@
 package com.shrishrimalgroup.journalApp.controller;
 
+import com.shrishrimalgroup.journalApp.entity.Doctor;
+import com.shrishrimalgroup.journalApp.entity.LoginRequest;
 import com.shrishrimalgroup.journalApp.entity.User;
 import com.shrishrimalgroup.journalApp.entity.UserContact;
+import com.shrishrimalgroup.journalApp.service.DoctorService;
 import com.shrishrimalgroup.journalApp.service.FeedbackService;
 import com.shrishrimalgroup.journalApp.service.UserDetailsServiceImpl;
 import com.shrishrimalgroup.journalApp.service.UserService;
@@ -28,6 +31,9 @@ public class PublicController {
     private UserService userService;
 
     @Autowired
+    private DoctorService doctorService;
+
+    @Autowired
     private AuthenticationManager authenticationManager;
 
     @Autowired
@@ -50,23 +56,33 @@ public class PublicController {
         userService.saveNewEntry(user); // This encrypts passwords properly
     }
 
+    @PostMapping("/signup/doctor")
+    public void signupDoc(@RequestBody Doctor doctor){
+        doctorService.saveNewEntry(doctor);
+    }
+
+
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody User user) {
+    public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
         try {
             authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(user.getUserName(), user.getPassword())
+                    new UsernamePasswordAuthenticationToken(loginRequest.getUserNameOrEmail(), loginRequest.getPassword())
             );
-            UserDetails userDetails = userDetailsService.loadUserByUsername(user.getUserName());
+            UserDetails userDetails = userDetailsService.loadUserByUsername(loginRequest.getUserNameOrEmail());
             String jwt = jwtUtil.generateToken(userDetails.getUsername());
             return ResponseEntity.ok(Map.of(
                     "token", jwt,
-                    "username", userDetails.getUsername()
+                    "username", userDetails.getUsername(),
+                    "roles",userDetails.getAuthorities()
             ));
         } catch (Exception e) {
             log.error("Error during login: ", e);
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid username or password");
         }
     }
+
+
+
     @CrossOrigin(origins = "http://localhost:5173")
     @PostMapping("/feedback")
     public ResponseEntity<?> feedback(@RequestBody UserContact userContact){
@@ -77,6 +93,8 @@ public class PublicController {
             return ResponseEntity.status(HttpStatus.NOT_ACCEPTABLE).body("Feedback not Excepted");
         }
     }
+
+
 
 
 

@@ -27,6 +27,7 @@ public class User {
     @NonNull
     private String firstName;
     private String lastName;
+
     private String email;
     @NonNull
     private String mobile;
@@ -39,6 +40,8 @@ public class User {
     private String State;
 
     private String profilePhotoUrl;
+
+    private String status;
 
     @DBRef
     private List<JournalEntry> journalEntryList = new ArrayList<>();

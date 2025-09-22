@@ -1,5 +1,6 @@
 package com.shrishrimalgroup.journalApp.filter;
 
+import com.shrishrimalgroup.journalApp.repository.DoctorRepositoryImpl;
 import com.shrishrimalgroup.journalApp.utilis.JwtUtil;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -20,6 +21,8 @@ import java.io.IOException;
 public class JwtFilter extends OncePerRequestFilter {
     @Autowired
     private UserDetailsService userDetailsService;
+
+
 
     @Autowired
     private JwtUtil jwtUtil;

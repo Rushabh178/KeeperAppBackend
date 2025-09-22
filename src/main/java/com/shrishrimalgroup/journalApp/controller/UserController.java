@@ -1,8 +1,10 @@
 package com.shrishrimalgroup.journalApp.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shrishrimalgroup.journalApp.api.response.WeatherResponse;
 import com.shrishrimalgroup.journalApp.entity.User;
 import com.shrishrimalgroup.journalApp.repository.UserRepository;
+import com.shrishrimalgroup.journalApp.service.CloudinaryService;
 import com.shrishrimalgroup.journalApp.service.UserService;
 import com.shrishrimalgroup.journalApp.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +14,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
@@ -31,6 +34,9 @@ public class UserController {
     @Autowired
     private WeatherService weatherService;
 
+    @Autowired
+    private CloudinaryService cloudinaryService;
+
     // Get all users
     @GetMapping("/all")
     public List<User> getAllUsers() {
@@ -49,20 +55,35 @@ public class UserController {
         return new ResponseEntity<>(user, HttpStatus.OK);
     }
 
-    // Update user details
-    @PutMapping
-    public ResponseEntity<?> updateUser(@RequestBody User user) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String userName = authentication.getName();
-        User userInDB = userService.findByUserName(userName);
-        if (userInDB != null) {
-            userInDB.setUserName(user.getUserName());
-            userInDB.setPassword(passwordEncoder.encode(user.getPassword())); // Password encryption
-            userService.saveNewEntry(userInDB);
-            return new ResponseEntity<>(HttpStatus.OK);
+    @PutMapping("/profile")
+    public ResponseEntity<?> updateUser(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam("user") String userJson
+    ) {
+        try {
+            String imageUrl = cloudinaryService.uploadImage(file);
+
+            ObjectMapper objectMapper = new ObjectMapper();
+            User user = objectMapper.readValue(userJson, User.class);
+
+            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+            String userName = authentication.getName();
+            User existingUser = userService.findByUserName(userName);
+
+            if (existingUser != null) {
+                existingUser.setProfilePhotoUrl(imageUrl);
+                existingUser.setUserName(user.getUserName());
+                existingUser.setPassword(user.getPassword());
+                userService.saveNewEntry(existingUser);
+                return new ResponseEntity<>(HttpStatus.OK);
+            }
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
+
 
     // Delete user account
     @DeleteMapping
