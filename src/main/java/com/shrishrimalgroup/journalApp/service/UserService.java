@@ -1,16 +1,11 @@
 package com.shrishrimalgroup.journalApp.service;
 
-
-import com.shrishrimalgroup.journalApp.entity.JournalEntry;
 import com.shrishrimalgroup.journalApp.entity.User;
-import com.shrishrimalgroup.journalApp.repository.JournalEntryRepository;
 import com.shrishrimalgroup.journalApp.repository.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,7 +23,7 @@ public class UserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    public void saveEntry(User user){
+    public void saveEntry(User user) {
         userRepository.save(user);
     }
 
@@ -39,32 +34,57 @@ public class UserService {
             user.setRoles(Arrays.asList("USER"));
             userRepository.save(user);
             return true;
-        }catch (Exception e){
-            log.error("An error occurred while saving new journal entry for {}", user.getUserName(), e);
+        } catch (Exception e) {
+            log.error("Error saving new user: {}", user.getUserName(), e);
             return false;
         }
-
     }
 
+    public boolean changePassword(User user, String newPassword) {
+        if (user == null || newPassword == null || newPassword.isEmpty()) return false;
+        try {
+            user.setPassword(passwordEncoder.encode(newPassword));
+            userRepository.save(user);
+            return true;
+        } catch (Exception e) {
+            log.error("Failed to change password for user {}", user.getUserName(), e);
+            return false;
+        }
+    }
 
-    public List<User> getAll(){
+    public List<User> getAll() {
         return userRepository.findAll();
     }
 
-    public User findByUserName(String username){
+    public User findByUserName(String username) {
         return userRepository.findByUserName(username);
     }
 
-    public void deleteById(ObjectId id){
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
+
+    public void deleteById(ObjectId id) {
         userRepository.deleteById(id);
     }
 
-    public void saveAdmin(User user){
+    public void saveAdmin(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setRoles(Arrays.asList("USER","ADMIN"));
+        user.setRoles(Arrays.asList("USER", "ADMIN"));
         userRepository.save(user);
     }
 
+    public User findById(ObjectId id) {
+        Optional<User> user = userRepository.findById(id);
+        return user.orElse(null);
+    }
 
-
+    // Helper method for login: find by username OR email
+    public User findByUsernameOrEmail(String usernameOrEmail) {
+        User user = findByEmail(usernameOrEmail);
+        if (user == null) {
+            user = findByUserName(usernameOrEmail);
+        }
+        return user;
+    }
 }

@@ -1,5 +1,6 @@
 package com.shrishrimalgroup.journalApp.entity;
 
+import com.shrishrimalgroup.journalApp.enums.AppointmentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,5 +29,8 @@ public class Appointment {
 
     private LocalDateTime appointmentDate;
 
-    private String status; // PENDING, CONFIRMED, COMPLETED, CANCELLED
+    private LocalDateTime startDateTime;
+    private LocalDateTime endDateTime;
+
+    private AppointmentStatus status;
 }

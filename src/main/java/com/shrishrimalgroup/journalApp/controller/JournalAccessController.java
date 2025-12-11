@@ -33,7 +33,6 @@ public class JournalAccessController {
     @Autowired
     private DoctorRepository doctorRepository;
 
-    // User fetches all requests
     @GetMapping
     public ResponseEntity<?> getAllJournalAccessRequest() {
         try {

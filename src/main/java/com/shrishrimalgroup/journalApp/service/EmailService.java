@@ -23,4 +23,16 @@ public class EmailService {
             log.error("Exception while sending", e);
         }
     }
+
+    public void sendOTP(String to, String subject, String test){
+        try{
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setTo(to);
+            message.setSubject(subject);
+            message.setText(test);
+            javaMailSender.send(message);
+        }catch (Exception e){
+            log.error("Exception occurred while sending OTP", e);
+        }
+    }
 }

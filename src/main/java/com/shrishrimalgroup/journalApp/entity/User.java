@@ -43,6 +43,8 @@ public class User {
 
     private String status;
 
+    private String otp;
+
     @DBRef
     private List<JournalEntry> journalEntryList = new ArrayList<>();
 

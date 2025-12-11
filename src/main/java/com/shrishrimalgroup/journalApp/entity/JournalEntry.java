@@ -24,8 +24,7 @@ public class JournalEntry {
     private String title;
     private String content;
     private LocalDateTime date;
-
-    // Store a hashed version of the ID
+    
     private String hashedId;
 
     @JsonGetter("id")

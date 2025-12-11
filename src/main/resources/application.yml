@@ -44,5 +44,8 @@ cloudinary:
   api-key: 277164618643296
   api-secret: YHw6WcQb0N2aGwSjksMgEx9yh0w
 
-
+jwt:
+  refresh:
+    expiration:
+      ms: 604800000
 

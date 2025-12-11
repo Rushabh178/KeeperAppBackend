@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shrishrimalgroup.journalApp.api.response.WeatherResponse;
 import com.shrishrimalgroup.journalApp.entity.User;
 import com.shrishrimalgroup.journalApp.repository.UserRepository;
-import com.shrishrimalgroup.journalApp.service.CloudinaryService;
 import com.shrishrimalgroup.journalApp.service.UserService;
 import com.shrishrimalgroup.journalApp.service.WeatherService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,8 +33,7 @@ public class UserController {
     @Autowired
     private WeatherService weatherService;
 
-    @Autowired
-    private CloudinaryService cloudinaryService;
+
 
     // Get all users
     @GetMapping("/all")
@@ -57,32 +55,42 @@ public class UserController {
 
     @PutMapping("/profile")
     public ResponseEntity<?> updateUser(
-            @RequestParam("file") MultipartFile file,
             @RequestParam("user") String userJson
     ) {
         try {
-            String imageUrl = cloudinaryService.uploadImage(file);
-
-            ObjectMapper objectMapper = new ObjectMapper();
-            User user = objectMapper.readValue(userJson, User.class);
-
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             String userName = authentication.getName();
             User existingUser = userService.findByUserName(userName);
 
-            if (existingUser != null) {
-                existingUser.setProfilePhotoUrl(imageUrl);
-                existingUser.setUserName(user.getUserName());
-                existingUser.setPassword(user.getPassword());
-                userService.saveNewEntry(existingUser);
-                return new ResponseEntity<>(HttpStatus.OK);
+            if (existingUser == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+            ObjectMapper objectMapper = new ObjectMapper();
+            User updatedUser = objectMapper.readValue(userJson, User.class);
+            existingUser.setUserName(updatedUser.getUserName());
+            existingUser.setFirstName(updatedUser.getFirstName());
+            existingUser.setLastName(updatedUser.getLastName());
+            existingUser.setEmail(updatedUser.getEmail());
+            existingUser.setMobile(updatedUser.getMobile());
+            existingUser.setCountry(updatedUser.getCountry());
+            existingUser.setState(updatedUser.getState());
+            existingUser.setSentimentAnalysis(updatedUser.isSentimentAnalysis());
+
+            if (updatedUser.getPassword() != null
+                    && !updatedUser.getPassword().isEmpty()
+                    && !updatedUser.getPassword().equals(existingUser.getPassword())) {
+                existingUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+            }
+
+            userService.saveNewEntry(existingUser);
+            return ResponseEntity.ok(existingUser);
         } catch (Exception e) {
             e.printStackTrace();
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Profile update failed");
         }
     }
+
 
 
     // Delete user account

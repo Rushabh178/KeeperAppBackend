@@ -23,6 +23,12 @@ public class Doctor{
     private String doctorName;
 
     @NonNull
+    private String firstName;
+
+    @NonNull
+    private String lastName;
+
+    @NonNull
     private String RegNum;
 
     @NonNull
@@ -44,6 +50,10 @@ public class Doctor{
     private String profilePhotoUrl;
 
     private String status;
+
+    private String description;
+
+    private Float rating;
 
     private List<String> roles;
 

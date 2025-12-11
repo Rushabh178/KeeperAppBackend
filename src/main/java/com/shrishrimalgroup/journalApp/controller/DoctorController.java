@@ -1,8 +1,6 @@
 package com.shrishrimalgroup.journalApp.controller;
 
 import com.shrishrimalgroup.journalApp.entity.Doctor;
-import com.shrishrimalgroup.journalApp.entity.JournalEntry;
-import com.shrishrimalgroup.journalApp.entity.User;
 import com.shrishrimalgroup.journalApp.repository.DoctorRepository;
 import com.shrishrimalgroup.journalApp.service.DoctorService;
 import lombok.extern.slf4j.Slf4j;
@@ -10,16 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @Slf4j
@@ -42,6 +34,16 @@ public class DoctorController {
     @GetMapping("/all")
     public List<Doctor> getAllDoctor() {
         return doctorService.getAll();
+    }
+
+    @GetMapping("/{doctorName}")
+    public ResponseEntity<?> getDoctorById(@PathVariable String doctorName){
+        try {
+            Doctor doctor = doctorService.findByDoctorName(doctorName);
+            return new ResponseEntity<>(doctor, HttpStatus.CREATED);
+        }catch (Exception e){
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
     }
 
 

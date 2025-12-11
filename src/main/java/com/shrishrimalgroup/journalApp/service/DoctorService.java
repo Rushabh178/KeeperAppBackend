@@ -4,11 +4,13 @@ import com.shrishrimalgroup.journalApp.entity.Doctor;
 import com.shrishrimalgroup.journalApp.entity.User;
 import com.shrishrimalgroup.journalApp.repository.DoctorRepository;
 import lombok.extern.slf4j.Slf4j;
+import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.print.Doc;
 import java.util.Arrays;
 import java.util.List;
 
@@ -46,5 +48,6 @@ public class DoctorService {
     public Doctor findByDoctorName(String doctorName){
         return doctorRepository.findByDoctorName(doctorName);
     }
+
 
 }
