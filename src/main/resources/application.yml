@@ -49,3 +49,7 @@ jwt:
     expiration:
       ms: 604800000
 
+ai:
+  service:
+    url: http://127.0.0.1:8000/
+    token: my_super_secret_token_123

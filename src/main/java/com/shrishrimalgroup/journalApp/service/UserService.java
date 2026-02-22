@@ -87,4 +87,12 @@ public class UserService {
         }
         return user;
     }
+
+    public List<ObjectId> getAllUserIds() {
+        return userRepository.findAll()
+                .stream()
+                .map(User::getId)
+                .toList();
+    }
 }
+

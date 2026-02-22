@@ -1,5 +1,6 @@
 package com.shrishrimalgroup.journalApp.entity;
 
+import com.shrishrimalgroup.journalApp.enums.Gender;
 import lombok.*;
 import org.bson.types.ObjectId;
 import org.springframework.data.annotation.Id;
@@ -34,6 +35,8 @@ public class User {
     private boolean sentimentAnalysis;
     @NonNull
     private String password;
+
+    private Gender gender;
 
     private String Country;
 

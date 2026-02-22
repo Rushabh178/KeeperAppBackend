@@ -3,6 +3,7 @@ package com.shrishrimalgroup.journalApp.service;
 import com.shrishrimalgroup.journalApp.config.OTPGenerator;
 import com.shrishrimalgroup.journalApp.entity.User;
 import com.shrishrimalgroup.journalApp.repository.UserRepository;
+import com.shrishrimalgroup.journalApp.utilis.SignupOtpStore;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
@@ -41,6 +42,21 @@ public class OTPService {
                 log.info("OTP expired and cleared for user: {}", u.getEmail());
             }
         }, java.util.Date.from(java.time.Instant.now().plus(Duration.ofMinutes(5))));
+
+        return otp;
+    }
+
+    public String generateAndSendOtpForSignup(User tempUser) {
+        String otp = OTPGenerator.generateAlphaNumericOTP(6);
+
+        emailService.sendOTP(
+                tempUser.getEmail(),
+                "Verify your account",
+                "Your OTP is: " + otp + "\n(It will expire in 5 minutes)"
+        );
+
+        // Store OTP temporarily (in-memory cache would be better, but this works)
+        SignupOtpStore.store(tempUser.getEmail(), otp);
 
         return otp;
     }

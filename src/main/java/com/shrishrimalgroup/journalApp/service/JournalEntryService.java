@@ -59,16 +59,16 @@ public class JournalEntryService  {
         try {
             User user = userService.findByUserName(userName);
             removed = user.getJournalEntryList().removeIf(entry -> entry.getId().equals(id));
+
             if(removed) {
                 userService.saveEntry(user);
                 journalEntryRepository.deleteById(id);
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             log.error("error while deleting journal entry", e);
             throw new RuntimeException("An error occurred while deleting journal entry", e);
         }
-        return false;
-
+        return removed;
     }
 
 }

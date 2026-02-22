@@ -1,0 +1,6 @@
+25-12-14 18:29:58.585 [restartedMain] INFO  c.s.journalApp.JournalApplication - Starting JournalApplication using Java 17.0.15 with PID 11760 (E:\Spring Boot\journalApp\target\classes started by shris in E:\Spring Boot\journalApp) 
+25-12-14 18:29:58.610 [restartedMain] INFO  c.s.journalApp.JournalApplication - The following 1 profile is active: "dev" 
+25-12-14 18:29:58.755 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable 
+25-12-14 18:29:58.756 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG' 
+25-12-14 18:29:59.961 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode 
+25-12-14 18:29:59.962 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data MongoDB repositories in DEFAULT mode. 

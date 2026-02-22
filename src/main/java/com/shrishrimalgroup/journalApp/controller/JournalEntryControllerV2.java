@@ -1,9 +1,11 @@
 package com.shrishrimalgroup.journalApp.controller;
 
 
+import com.shrishrimalgroup.journalApp.entity.JournalAnalysis;
 import com.shrishrimalgroup.journalApp.entity.JournalEntry;
 import com.shrishrimalgroup.journalApp.entity.User;
 import com.shrishrimalgroup.journalApp.repository.JournalEntryRepository;
+import com.shrishrimalgroup.journalApp.service.JournalAiService;
 import com.shrishrimalgroup.journalApp.service.JournalEntryService;
 import com.shrishrimalgroup.journalApp.service.UserService;
 import org.bson.types.ObjectId;
@@ -27,6 +29,10 @@ public class JournalEntryControllerV2 {
     private JournalEntryService journalEntryService;
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private JournalAiService journalAiService;
+
     @GetMapping
     public ResponseEntity<?> getAllJournalEntriesOfUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -44,6 +50,8 @@ public class JournalEntryControllerV2 {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
             String userName = authentication.getName();
+            ObjectId userId = userService.findByUserName(userName).getId();
+            myEntry.setUserId(userId);
             myEntry.setDate(LocalDateTime.now());
             journalEntryService.saveEntry(myEntry, userName);
             return new ResponseEntity<>(myEntry, HttpStatus.CREATED);
@@ -67,15 +75,14 @@ public class JournalEntryControllerV2 {
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
         @DeleteMapping("/id/{myId}")
-    public ResponseEntity<?> deleteEntry(@PathVariable ObjectId myId) {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String userName = authentication.getName();
-        boolean returned = journalEntryService.deleteById(myId, userName);
-        if(returned){
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        public ResponseEntity<?> deleteEntry(@PathVariable ObjectId myId) {
+            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+            String userName = authentication.getName();
+
+            journalEntryService.deleteById(myId, userName);
+            return ResponseEntity.noContent().build();
         }
-        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-    }
+
     @PutMapping("/id/{myId}")
     public ResponseEntity<JournalEntry> putEntry(
             @PathVariable ObjectId myId,
@@ -98,4 +105,8 @@ public class JournalEntryControllerV2 {
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
     }
+
+
+
+
 }

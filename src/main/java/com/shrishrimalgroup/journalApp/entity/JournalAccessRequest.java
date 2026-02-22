@@ -26,9 +26,8 @@ public class JournalAccessRequest {
     @DBRef
     private User user;
 
-    //private ObjectId journalEntryId;
 
-    private String status; // PENDING, APPROVED, REJECTED, REVOKED, EXPIRED
+    private String status;
 
     private LocalDateTime requestedAt;
     private LocalDateTime respondedAt;

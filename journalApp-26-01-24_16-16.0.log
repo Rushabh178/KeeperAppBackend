@@ -1,0 +1,1 @@
+26-01-24 16:16:06.498 [http-nio-8080-exec-10] WARN  o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.core.convert.ConversionFailedException: Failed to convert from type [java.lang.String] to type [com.shrishrimalgroup.journalApp.enums.Day] for value [MONDAY]] 
