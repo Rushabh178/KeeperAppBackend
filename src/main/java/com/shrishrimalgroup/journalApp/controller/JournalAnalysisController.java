@@ -1,5 +1,6 @@
     package com.shrishrimalgroup.journalApp.controller;
 
+    import com.shrishrimalgroup.journalApp.dto.AnalysisDropdownDto;
     import com.shrishrimalgroup.journalApp.entity.JournalAnalysis;
     import com.shrishrimalgroup.journalApp.entity.User;
     import com.shrishrimalgroup.journalApp.repository.JournalAnalysisRepository;
@@ -38,6 +39,14 @@
         public List<JournalAnalysis> getAll() {
             User user = getLoggedInUser();
             return journalAiService.getAllAnalysis(user.getId());
+        }
+
+        @GetMapping("/dropdown")
+        public List<AnalysisDropdownDto> getDropdownData() {
+
+            User user = getLoggedInUser();
+
+            return journalAiService.getAnalysisDropdown(user.getId());
         }
 
 

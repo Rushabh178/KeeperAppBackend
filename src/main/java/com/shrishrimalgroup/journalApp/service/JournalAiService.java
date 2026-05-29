@@ -2,6 +2,7 @@ package com.shrishrimalgroup.journalApp.service;
 import java.util.stream.Collectors;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shrishrimalgroup.journalApp.api.response.JournalAnalysisResponse;
+import com.shrishrimalgroup.journalApp.dto.AnalysisDropdownDto;
 import com.shrishrimalgroup.journalApp.entity.JournalAnalysis;
 import com.shrishrimalgroup.journalApp.entity.JournalEntry;
 import com.shrishrimalgroup.journalApp.enums.Day;
@@ -138,6 +139,21 @@ public class JournalAiService {
 
         return analysisRepository
                 .existsByUserIdAndCreatedAtBetween(userId, start, end);
+    }
+
+    public List<AnalysisDropdownDto> getAnalysisDropdown(ObjectId userId) {
+
+        List<JournalAnalysis> analyses =
+                analysisRepository.findByUserIdOrderByCreatedAtDesc(userId);
+
+        return analyses.stream()
+                .map(a -> new AnalysisDropdownDto(
+                        a.getId(),
+                        a.getCreatedAt(),
+                        a.getOverAllScore(),
+                        a.getDominantEmotion()
+                ))
+                .collect(Collectors.toList());
     }
 
 }

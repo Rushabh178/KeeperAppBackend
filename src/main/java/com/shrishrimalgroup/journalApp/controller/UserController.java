@@ -55,7 +55,8 @@ public class UserController {
 
     @PutMapping("/profile")
     public ResponseEntity<?> updateUser(
-            @RequestParam("user") String userJson
+            @RequestParam("user") String userJson,
+            @RequestParam(value = "profilePhotoUrl", required = false) String profilePhotoUrl
     ) {
         try {
             Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -81,6 +82,12 @@ public class UserController {
                     && !updatedUser.getPassword().isEmpty()
                     && !updatedUser.getPassword().equals(existingUser.getPassword())) {
                 existingUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+            }
+
+            if (profilePhotoUrl != null && !profilePhotoUrl.isEmpty()) {
+                existingUser.setProfilePhotoUrl(profilePhotoUrl);
+            } else if (updatedUser.getProfilePhotoUrl() != null && !updatedUser.getProfilePhotoUrl().isEmpty()) {
+                existingUser.setProfilePhotoUrl(updatedUser.getProfilePhotoUrl());
             }
 
             userService.saveNewEntry(existingUser);
