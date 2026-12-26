@@ -2,14 +2,14 @@ spring:
   profiles:
     active: dev
   redis:
-    host: redis-16104.c301.ap-south-1-1.ec2.redns.redis-cloud.com
+    host: 
     port: 16104
-    password: buNVsiUjVwOypwCQfoe02GdX8w7sLr6k
+    password: 
   mail:
     host: smtp.gmail.com
     port: 587
-    username: rushabhshrishrimal23@gmail.com
-    password: dyne ufbv eeil eldo
+    username: 
+    password: 
     properties:
       mail:
         smtp:
@@ -32,7 +32,7 @@ logging:
 
 weather:
   api:
-    key: 5712423b53d2a18aaf3a3f7e342d5da6
+    key: 
 
 sentiment:
   api:
@@ -40,9 +40,9 @@ sentiment:
     token: meAndMyMiseries
 
 cloudinary:
-  cloud-name: drw2kva2u
-  api-key: 277164618643296
-  api-secret: YHw6WcQb0N2aGwSjksMgEx9yh0w
+  cloud-name: 
+  api-key: 
+  api-secret: 
 
 jwt:
   refresh:
