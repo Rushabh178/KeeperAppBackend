@@ -1,7 +1,7 @@
 spring:
   data:
     mongodb:
-      uri: mongodb+srv://rushabh:rushabh@cluster0.yvkf8.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      uri: <Enter your URL>
       database: journaldb
       auto-index-creation: true
   application:
